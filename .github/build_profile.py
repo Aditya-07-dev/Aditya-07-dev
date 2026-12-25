@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape
 from urllib.parse import urlencode
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'assets'
@@ -27,7 +28,17 @@ def svg(name, height, content, width=960):
     (ASSETS / f'{name}.svg').write_text(data, encoding='utf-8')
 
 def heading(name, title, label):
-    svg(name, 100, rect(1,1,958,98) + '<path d="M30 27V73" stroke="url(#g)" stroke-width="4"/>' + text(53,47,title,26,WHITE,650) + text(54,73,label,12,ICE,500, 'letter-spacing="2"') + '<path d="M780 50h135m-30-12 30 12-30 12" fill="none" stroke="#38BDF8" stroke-width="1.5"/>')
+    svg(name, 112, rect(1,1,958,110) + text(480,47,title,28,WHITE,600,'text-anchor="middle"') + text(480,74,label,12,ICE,500,'text-anchor="middle" letter-spacing="2"') + '<path d="M456 92h48" stroke="#38BDF8" stroke-width="2"/>')
+
+svg('name-heading',140,(ROOT / '.github' / 'fonts' / 'name-fragment.svg').read_text(encoding='utf-8'),800)
+
+for name,label,fill in [
+    ('explore','EXPLORE CAMPUSCARE','#197EAD'),
+    ('connect','LET’S CONNECT',PANEL),
+    ('source','VIEW SOURCE',PANEL),
+    ('demo','OPEN LIVE DEMO','#197EAD'),
+]:
+    svg('button-'+name,54,rect(1,1,238,52,fill,9,'#28536D') + text(120,33,label,15,WHITE,600,'text-anchor="middle" letter-spacing="1"'),240)
 
 for values in [
     ('about-heading','The person behind the code','CURIOUS MIND · PRACTICAL BUILDER'),
@@ -88,7 +99,10 @@ socials = [
  ('telegram','TG','Telegram','Freakindopefr','https://t.me/Freakindopefr'),
 ]
 for name,icon,title,handle,url in socials:
-    svg('social-'+name,90,rect(1,1,298,88) + rect(14,18,50,52,'#15364F',12) + text(39,51,icon,19,ICE,700,'text-anchor="middle"') + text(79,37,title,18,WHITE,650) + text(79,62,handle,13,MUTED) + text(272,32,'↗',18,ICE),300)
+    logo_root = ET.parse(ROOT / '.github' / 'brand-icons' / (name+'.svg')).getroot()
+    logo_paths = ''.join('<path d="'+escape(e.attrib['d'],quote=True)+'"/>' for e in logo_root.iter() if e.tag.endswith('}path'))
+    logo = f'<g transform="translate(24 29) scale(1.25)" fill="{ICE}">{logo_paths}</g>'
+    svg('social-'+name,90,rect(1,1,298,88) + rect(14,18,50,52,'#15364F',12) + logo + text(79,37,title,18,WHITE,650) + text(79,62,handle,13,MUTED) + text(272,32,'↗',18,ICE),300)
 
 def image(src, alt, width=960):
     return f'<img src="{escape(src, quote=True)}" alt="{escape(alt, quote=True)}" width="{width}">'
@@ -96,16 +110,16 @@ def image(src, alt, width=960):
 def panel(name,alt):
     return '<p align="center">'+image('assets/'+name+'.svg',alt)+'</p>'
 
-def badge(label,url,color='0D2033'):
-    return f'<a href="{url}">'+image('https://img.shields.io/badge/'+label+'-'+color+'?style=for-the-badge',label.replace('_',' '),180)+'</a>'
+def button(name,label,url,width=220):
+    return f'<a href="{url}">'+image('assets/button-'+name+'.svg',label,width)+'</a>'
 
 gif='https://user-images.githubusercontent.com/74038190/240906093-9be4d344-6782-461a-b5a6-32a07bf7b34e.gif'
 parts=['<p align="center">'+image(gif,'Animated opening banner selected by Aditya',800)+'</p>',
- '<p align="center">'+image('assets/arctic-cover.png','Aditya Tiwari')+'</p>',
- '<h1 align="center">Aditya Tiwari</h1>',
+ '<!-- Optional cover is hidden to match the supplied README. -->',
+ '<h1 align="center"><a href="https://linktr.ee/aditya_07">'+image('assets/name-heading.svg','Aditya Tiwari',720)+'</a></h1>',
  '<p align="center">'+image('https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=23&duration=3200&pause=1200&color=7DD3FC&center=true&vCenter=true&width=800&height=55&lines=Frontend+enthusiast;Software+development+student;Exploring+Amazon+AWS;Learning+through+real+projects','Frontend enthusiast · Software development student · Exploring Amazon AWS',800)+'</p>',
  '<p align="center"><b>From a useful idea to a working application</b><br>Computer Science student · Gorakhpur, India · Open to internship opportunities</p>',
- '<p align="center">'+badge('EXPLORE_CAMPUSCARE','https://aditya-07-dev.github.io/campuscare/','197EAD')+' '+badge('LET’S_CONNECT','https://www.linkedin.com/in/aditya-tiwari-1a2433410/')+'</p>',
+ '<p align="center">'+button('explore','Explore CampusCare','https://aditya-07-dev.github.io/campuscare/')+'<br><br>'+button('connect','Let’s Connect','https://www.linkedin.com/in/aditya-tiwari-1a2433410/')+'</p>',
  panel('about-heading','The person behind the code · Curious mind · Practical builder'),
  '<p>I’m <b>Aditya</b>, pursuing a <b>B.Tech in Computer Science and Engineering</b> at <b>IIMT College of Engineering, Greater Noida</b>, affiliated with <b>AKTU</b>. I’m interested in frontend development and software development, and I’m gaining hands-on cloud experience through Amazon AWS.</p>',
  panel('focus','My interests · Frontend interfaces · Software development with Python, C and JavaScript · AWS serverless services · Built CampusCare'),
@@ -120,7 +134,7 @@ parts=['<p align="center">'+image(gif,'Animated opening banner selected by Adity
  '<h2 align="center">From campus problem to cloud project</h2>',
  panel('campuscare','CampusCare · Student complaint management · Pending to In Progress to Resolved · GitHub Pages web frontend connects to a Python AWS Lambda API and DynamoDB · Cognito sign-in and access control · CloudWatch logs'),
  '<p><b>CampusCare</b> is my individual academic project for replacing manual college complaint registers with a digital workflow. Students submit and track issues while administrators manage tickets, view category analytics and record resolution remarks.</p>',
- '<p align="center">'+badge('VIEW_SOURCE','https://github.com/aditya-07-dev/campuscare')+' '+badge('OPEN_LIVE_DEMO','https://aditya-07-dev.github.io/campuscare/','197EAD')+'</p>',
+ '<p align="center">'+button('source','View Source','https://github.com/aditya-07-dev/campuscare',200)+'&nbsp;&nbsp;'+button('demo','Open Live Demo','https://aditya-07-dev.github.io/campuscare/',200)+'</p>',
  '<details><summary><b>Inside the build</b></summary><ul><li><b>Student experience</b> · Categorized complaints, location and priority, personal history, status timelines and admin remarks</li><li><b>Admin experience</b> · Search, status filters, aggregate statistics and category breakdowns</li><li><b>Access control</b> · Cognito authentication, server-side token validation, admin role checks and complaint ownership checks</li><li><b>Data integrity</b> · Input validation, protected admin fields and forward-only status changes</li><li><b>Deployment</b> · GitHub Pages frontend · AWS backend in Mumbai · CloudWatch runtime logs</li><li><b>Planned next steps</b> · Photo attachments, email notifications, college-domain signup and department routing</li></ul><p><b>Developed by</b> · Aditya Tiwari<br><b>Academic supervision</b> · Mr. Himanshu Gautam, Assistant Professor, CSE, IIMT College of Engineering</p></details>',
  panel('experience','Hands-on experience through the CampusCare individual academic project · Frontend dashboards and forms · Python AWS Lambda and DynamoDB integration · Cognito access control · GitHub Pages and CloudWatch deployment'),
  '<p>I’m developing my experience through academic projects and independent development. I’m interested in internships where I can contribute to frontend or software development while learning from practical engineering work.</p>',
@@ -136,7 +150,7 @@ parts += ['<p align="center">'+image(stats,'Live GitHub statistics',440)+' '+ima
  '<p align="center"><sub>Language charts reflect repository code, not proficiency. <a href="https://github.com/Aditya-07-dev?tab=overview">View my activity on GitHub ↗</a></sub></p>',
  panel('social-heading','Find me around the web · Let’s connect')]
 for start in [0,4]:
-    parts.append('<p align="center">'+'\n'.join(f'<a href="{url}">'+image('assets/social-'+name+'.svg',title+' · '+handle,210)+'</a>' for name,icon,title,handle,url in socials[start:start+4])+'</p>')
+    parts.append('<p align="center">'+'\n'.join(f'<a href="{url}">'+image('assets/social-'+name+'.svg',title+' · '+handle,200)+'</a>' for name,icon,title,handle,url in socials[start:start+4])+'</p>')
 parts += [panel('footer','Beyond the keyboard · Football · Singing · Creative visuals · Always learning, always building'),'<p align="center"><sub>I’ve also participated in a college singing competition.</sub></p>']
 readme='\n\n'.join(parts)+'\n'
 (ROOT/'README.md').write_text(readme,encoding='utf-8')

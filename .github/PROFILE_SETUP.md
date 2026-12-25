@@ -4,7 +4,7 @@ Upload **README.md and the entire assets folder together** into the root of your
 
 ## Quick setup
 
-1. Extract `Aditya-07-dev-profile.zip`.
+1. Extract `Aditya-07-dev-profile.zip` into any empty folder. The archive contains the complete profile and editable source at its root. Read `START-HERE.txt` for a quick walkthrough.
 2. Sign in to GitHub as **Aditya-07-dev** and open your public profile repository named **Aditya-07-dev**. Create it if it does not exist.
 3. Upload `README.md` and the `assets` folder to the repository root. Preserve the filenames and folder structure.
 4. Commit the changes, then visit your profile.
@@ -17,12 +17,14 @@ GitHub's [profile README documentation](https://docs.github.com/en/account-and-p
 
 Open `preview.html` in a browser with `assets` beside it. It previews the same HTML used by the README with a GitHub-inspired dark background. GitHub controls its actual surrounding page theme and spacing.
 
-The exact opening GIF is loaded directly from the URL you supplied and is the first visual, above the original cover. It is 800 pixels wide on desktop and shrinks on narrow screens. Preview images need an internet connection for the GIF, skill icons and live cards.
+The exact opening GIF is loaded directly from the URL you supplied and is the first visual, above the linked name heading. It is 800 pixels wide on desktop and shrinks on narrow screens. The cover remains hidden to match your supplied README. Preview images need an internet connection for the GIF, skill icons and live cards.
 
 ## What is included
 
-- A minimal name-only Arctic Blue cover generated with the built-in image-generation tool
-- Seventeen original SVG panels, diagrams and social tiles
+- A bold Space Grotesk name heading with an ice-blue-to-cyan fill linked to your Linktree, plus the optional unused cover
+- Twenty-two SVG assets including centered title panels, diagrams, social tiles, buttons and the name heading
+- Eight app logos embedded directly in the social cards
+- Stacked top buttons and matching project buttons placed side by side
 - A typing animation and technology icon rows
 - GitHub stats, language distribution, contribution streak and activity graph
 - Your qualifications, skills, CampusCare individual project, project experience and eight social profiles
@@ -31,7 +33,9 @@ Visible authored text contains no slash or closing parenthesis characters. Slash
 
 ## Editing
 
-Edit `.github/build_profile.py` and run `python .github/build_profile.py` to regenerate the README, SVG panels and preview. This uses only Python's standard library and leaves the generated PNG cover intact. Running it overwrites manual changes to those generated files.
+Edit `.github/build_profile.py` and run `python .github/build_profile.py` to regenerate the README, SVG panels and preview. Keep `.github/brand-icons` and `.github/fonts` alongside the script because they contain the logo paths and name outlines. This uses only Python's standard library and leaves the generated PNG cover intact. Running it overwrites manual changes to those generated files. The displayed README needs only `README.md` and `assets`.
+
+To change the name lettering, edit `.github/build_name.py`, install `.github/requirements-font.txt`, run `python .github/build_name.py`, then rebuild the profile. The font and its license are bundled. The finished heading uses vector paths, so no font installation is required to view it.
 
 The cover prompt and inspiration sources are recorded in `DESIGN_NOTES.md` in this folder.
 

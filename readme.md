@@ -1,14 +1,14 @@
 <p align="center"><img src="https://user-images.githubusercontent.com/74038190/240906093-9be4d344-6782-461a-b5a6-32a07bf7b34e.gif" alt="Animated opening banner selected by Aditya" width="800"></p>
 
-<p align="center"><img src="assets/arctic-cover.png" alt="Aditya Tiwari" width="960"></p>
+<!-- Optional cover is hidden to match the supplied README. -->
 
-<h1 align="center">Aditya Tiwari</h1>
+<h1 align="center"><a href="https://linktr.ee/aditya_07"><img src="assets/name-heading.svg" alt="Aditya Tiwari" width="720"></a></h1>
 
 <p align="center"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=500&amp;size=23&amp;duration=3200&amp;pause=1200&amp;color=7DD3FC&amp;center=true&amp;vCenter=true&amp;width=800&amp;height=55&amp;lines=Frontend+enthusiast;Software+development+student;Exploring+Amazon+AWS;Learning+through+real+projects" alt="Frontend enthusiast · Software development student · Exploring Amazon AWS" width="800"></p>
 
 <p align="center"><b>From a useful idea to a working application</b><br>Computer Science student · Gorakhpur, India · Open to internship opportunities</p>
 
-<p align="center"><a href="https://aditya-07-dev.github.io/campuscare/"><img src="https://img.shields.io/badge/EXPLORE_CAMPUSCARE-197EAD?style=for-the-badge" alt="EXPLORE CAMPUSCARE" width="180"></a> <a href="https://www.linkedin.com/in/aditya-tiwari-1a2433410/"><img src="https://img.shields.io/badge/LET’S_CONNECT-0D2033?style=for-the-badge" alt="LET’S CONNECT" width="180"></a></p>
+<p align="center"><a href="https://aditya-07-dev.github.io/campuscare/"><img src="assets/button-explore.svg" alt="Explore CampusCare" width="220"></a><br><br><a href="https://www.linkedin.com/in/aditya-tiwari-1a2433410/"><img src="assets/button-connect.svg" alt="Let’s Connect" width="220"></a></p>
 
 <p align="center"><img src="assets/about-heading.svg" alt="The person behind the code · Curious mind · Practical builder" width="960"></p>
 
@@ -38,7 +38,7 @@
 
 <p><b>CampusCare</b> is my individual academic project for replacing manual college complaint registers with a digital workflow. Students submit and track issues while administrators manage tickets, view category analytics and record resolution remarks.</p>
 
-<p align="center"><a href="https://github.com/aditya-07-dev/campuscare"><img src="https://img.shields.io/badge/VIEW_SOURCE-0D2033?style=for-the-badge" alt="VIEW SOURCE" width="180"></a> <a href="https://aditya-07-dev.github.io/campuscare/"><img src="https://img.shields.io/badge/OPEN_LIVE_DEMO-197EAD?style=for-the-badge" alt="OPEN LIVE DEMO" width="180"></a></p>
+<p align="center"><a href="https://github.com/aditya-07-dev/campuscare"><img src="assets/button-source.svg" alt="View Source" width="200"></a>&nbsp;&nbsp;<a href="https://aditya-07-dev.github.io/campuscare/"><img src="assets/button-demo.svg" alt="Open Live Demo" width="200"></a></p>
 
 <details><summary><b>Inside the build</b></summary><ul><li><b>Student experience</b> · Categorized complaints, location and priority, personal history, status timelines and admin remarks</li><li><b>Admin experience</b> · Search, status filters, aggregate statistics and category breakdowns</li><li><b>Access control</b> · Cognito authentication, server-side token validation, admin role checks and complaint ownership checks</li><li><b>Data integrity</b> · Input validation, protected admin fields and forward-only status changes</li><li><b>Deployment</b> · GitHub Pages frontend · AWS backend in Mumbai · CloudWatch runtime logs</li><li><b>Planned next steps</b> · Photo attachments, email notifications, college-domain signup and department routing</li></ul><p><b>Developed by</b> · Aditya Tiwari<br><b>Academic supervision</b> · Mr. Himanshu Gautam, Assistant Professor, CSE, IIMT College of Engineering</p></details>
 
@@ -58,15 +58,15 @@
 
 <p align="center"><img src="assets/social-heading.svg" alt="Find me around the web · Let’s connect" width="960"></p>
 
-<p align="center"><a href="https://www.linkedin.com/in/aditya-tiwari-1a2433410/"><img src="assets/social-linkedin.svg" alt="LinkedIn · Aditya Tiwari" width="210"></a>
-<a href="https://leetcode.com/u/aditya-07-dev/"><img src="assets/social-leetcode.svg" alt="LeetCode · aditya-07-dev" width="210"></a>
-<a href="https://www.codewars.com/users/Aditya-07-dev"><img src="assets/social-codewars.svg" alt="Codewars · Aditya-07-dev" width="210"></a>
-<a href="https://www.instagram.com/adityuhh_07/"><img src="assets/social-instagram.svg" alt="Instagram · adityuhh_07" width="210"></a></p>
+<p align="center"><a href="https://www.linkedin.com/in/aditya-tiwari-1a2433410/"><img src="assets/social-linkedin.svg" alt="LinkedIn · Aditya Tiwari" width="200"></a>
+<a href="https://leetcode.com/u/aditya-07-dev/"><img src="assets/social-leetcode.svg" alt="LeetCode · aditya-07-dev" width="200"></a>
+<a href="https://www.codewars.com/users/Aditya-07-dev"><img src="assets/social-codewars.svg" alt="Codewars · Aditya-07-dev" width="200"></a>
+<a href="https://www.instagram.com/adityuhh_07/"><img src="assets/social-instagram.svg" alt="Instagram · adityuhh_07" width="200"></a></p>
 
-<p align="center"><a href="https://www.reddit.com/user/Add-1305/"><img src="assets/social-reddit.svg" alt="Reddit · Add-1305" width="210"></a>
-<a href="https://in.pinterest.com/bhargavaaditya481/"><img src="assets/social-pinterest.svg" alt="Pinterest · bhargavaaditya481" width="210"></a>
-<a href="https://x.com/TAditya_13"><img src="assets/social-x.svg" alt="X · TAditya_13" width="210"></a>
-<a href="https://t.me/Freakindopefr"><img src="assets/social-telegram.svg" alt="Telegram · Freakindopefr" width="210"></a></p>
+<p align="center"><a href="https://www.reddit.com/user/Add-1305/"><img src="assets/social-reddit.svg" alt="Reddit · Add-1305" width="200"></a>
+<a href="https://in.pinterest.com/bhargavaaditya481/"><img src="assets/social-pinterest.svg" alt="Pinterest · bhargavaaditya481" width="200"></a>
+<a href="https://x.com/TAditya_13"><img src="assets/social-x.svg" alt="X · TAditya_13" width="200"></a>
+<a href="https://t.me/Freakindopefr"><img src="assets/social-telegram.svg" alt="Telegram · Freakindopefr" width="200"></a></p>
 
 <p align="center"><img src="assets/footer.svg" alt="Beyond the keyboard · Football · Singing · Creative visuals · Always learning, always building" width="960"></p>
 
