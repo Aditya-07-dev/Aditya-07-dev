@@ -70,4 +70,4 @@
 
 <p align="center"><img src="assets/footer.svg" alt="Beyond the keyboard · Football · Singing · Creative visuals · Always learning, always building" width="960"></p>
 
-<p align="center"><sub>I’ve also participated in a college singing competition.</sub></p>
+<!-- <p align="center"><sub>I’ve also participated in a college singing competition.</sub></p> -->
